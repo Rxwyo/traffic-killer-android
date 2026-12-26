@@ -1,63 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/floatRoot"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:background="@drawable/bg_float_window"
-    android:padding="12dp">
+    android:contentDescription="@string/expand_overlay"
+    android:focusable="true">
 
-    <!-- 标题栏 -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingBottom="8dp"
-        android:id="@+id/floatTitleBar">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="⚡ 流量杀手"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF" />
+    <FrameLayout
+        android:id="@+id/floatDot"
+        android:layout_width="36dp"
+        android:layout_height="36dp">
 
         <View
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
-
-        <TextView
-            android:id="@+id/btnFloatClose"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:gravity="center"
-            android:text="×"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:background="?attr/selectableItemBackground" />
+            android:layout_gravity="center"
+            android:background="@drawable/bg_float_dot" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/floatDetails"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_float_window"
+        android:padding="12dp">
+
+        <!-- 标题栏 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/overlay_title"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/overlay_text" />
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="1dp" />
+
+            <TextView
+                android:id="@+id/btnFloatClose"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:text="@string/close"
+                android:textColor="@color/overlay_text"
+                android:textSize="16sp"
+                android:background="@android:color/transparent" />
+        </LinearLayout>
+
+        <!-- 速度 -->
+        <TextView
+            android:id="@+id/tvFloatSpeed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/overlay_initial_speed"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/overlay_text"
+            android:layout_marginBottom="4dp" />
+
+        <!-- 总流量 -->
+        <TextView
+            android:id="@+id/tvFloatTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/overlay_initial_total"
+            android:textSize="11sp"
+            android:textColor="@color/overlay_text" />
+
     </LinearLayout>
-
-    <!-- 速度 -->
-    <TextView
-        android:id="@+id/tvFloatSpeed"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="↓ 0 B/s   ↑ 0 B/s"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:textColor="#E0E7FF"
-        android:layout_marginBottom="4dp" />
-
-    <!-- 总流量 -->
-    <TextView
-        android:id="@+id/tvFloatTotal"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="总流量: 0 B"
-        android:textSize="11sp"
-        android:textColor="#C7D2FE" />
-
-</LinearLayout>
+</FrameLayout>

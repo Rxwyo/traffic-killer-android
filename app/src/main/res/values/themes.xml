@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.TrafficKiller" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">#7C3AED</item>
-        <item name="colorPrimaryDark">#5B21B6</item>
-        <item name="colorAccent">#7C3AED</item>
+    <style name="Theme.TrafficKiller" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F0F2F5</item>
+        <item name="android:colorPrimary">#7C3AED</item>
+        <item name="android:colorPrimaryDark">#5B21B6</item>
+        <item name="android:colorAccent">#7C3AED</item>
     </style>
 </resources>

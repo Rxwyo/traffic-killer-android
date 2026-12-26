@@ -1,4 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">流量杀手</string>
+    <string name="server">下载节点</string>
+    <string name="custom_url">自定义 HTTP/HTTPS 下载地址</string>
+    <string name="threads">线程数</string>
+    <string name="minus">−</string>
+    <string name="initial_threads">8</string>
+    <string name="plus">+</string>
+    <string name="traffic_limit">流量上限 (GB)</string>
+    <string name="unlimited">不限制</string>
+    <string name="start_test">开始测试</string>
+    <string name="speed">实时速度</string>
+    <string name="initial_speed">0 B/s</string>
+    <string name="total">总流量</string>
+    <string name="initial_total">0 B</string>
+    <string name="elapsed">运行时间</string>
+    <string name="initial_time">00:00</string>
+    <string name="chart">实时速度图表</string>
+    <string name="overlay">显示悬浮窗 (需授权)</string>
+    <string name="warning">⚠️ 仅供网络速度测试使用，请勿用于非法用途。\n大量下载可能消耗流量套餐，请确保在 Wi-Fi 环境下使用。</string>
+    <string name="overlay_title">流量杀手</string>
+    <string name="close">×</string>
+    <string name="overlay_initial_speed">↓ 0 B/s</string>
+    <string name="overlay_initial_total">总流量: 0 B</string>
+    <string name="stop_test">停止测试</string>
+    <string name="overlay_speed">↓ %1$s</string>
+    <string name="overlay_total">总流量: %1$s</string>
+    <string name="chart_hint">开始测试后将显示速度图表</string>
+    <string name="expand_overlay">展开悬浮球，查看速度和总流量</string>
+    <string name="collapse_overlay">收起悬浮球</string>
+    <string name="download_error">测试已停止（%1$s），请检查网络或更换节点。</string>
+    <string name="transparent_dot">悬浮点透明度 85%</string>
+    <string name="reconnecting">连接中断，正在自动重连…</string>
 </resources>

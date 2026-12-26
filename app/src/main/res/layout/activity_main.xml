@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#F0F2F5">
+    android:layout_height="match_parent">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,7 +13,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="流量杀手"
+            android:text="@string/app_name"
             android:textSize="28sp"
             android:textStyle="bold"
             android:textColor="#7C3AED"
@@ -25,7 +24,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="下载节点"
+            android:text="@string/server"
             android:textSize="14sp"
             android:textColor="#666"
             android:layout_marginBottom="8dp" />
@@ -38,10 +37,11 @@
             android:background="@drawable/bg_input" />
 
         <EditText
+            android:importantForAutofill="no"
             android:id="@+id/customUrlInput"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:hint="自定义 HTTP/HTTPS 下载地址"
+            android:hint="@string/custom_url"
             android:textSize="13sp"
             android:inputType="textUri"
             android:background="@drawable/bg_input"
@@ -61,7 +61,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="线程数"
+                android:text="@string/threads"
                 android:textSize="14sp"
                 android:textColor="#333" />
 
@@ -75,17 +75,17 @@
                     android:id="@+id/btnThreadMinus"
                     android:layout_width="40dp"
                     android:layout_height="match_parent"
-                    android:text="−"
+                    android:text="@string/minus"
                     android:textSize="18sp"
                     android:textColor="#7C3AED"
-                    android:background="?attr/selectableItemBackground" />
+                    android:background="?android:attr/selectableItemBackground" />
 
                 <TextView
                     android:id="@+id/tvThreadCount"
                     android:layout_width="48dp"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="8"
+                    android:text="@string/initial_threads"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     android:textColor="#333" />
@@ -94,10 +94,10 @@
                     android:id="@+id/btnThreadPlus"
                     android:layout_width="40dp"
                     android:layout_height="match_parent"
-                    android:text="+"
+                    android:text="@string/plus"
                     android:textSize="18sp"
                     android:textColor="#7C3AED"
-                    android:background="?attr/selectableItemBackground" />
+                    android:background="?android:attr/selectableItemBackground" />
             </LinearLayout>
         </LinearLayout>
 
@@ -113,15 +113,16 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="流量上限 (GB)"
+                android:text="@string/traffic_limit"
                 android:textSize="14sp"
                 android:textColor="#333" />
 
             <EditText
+                android:importantForAutofill="no"
                 android:id="@+id/maxTrafficInput"
                 android:layout_width="100dp"
                 android:layout_height="40dp"
-                android:hint="不限制"
+                android:hint="@string/unlimited"
                 android:textSize="13sp"
                 android:inputType="numberDecimal"
                 android:gravity="center"
@@ -135,12 +136,21 @@
             android:id="@+id/btnToggle"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="开始测试"
+            android:text="@string/start_test"
             android:textSize="17sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"
             android:backgroundTint="#7C3AED"
             android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:id="@+id/tvError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:textColor="#B91C1C"
+            android:accessibilityLiveRegion="polite"
+            android:visibility="gone" />
 
         <!-- 实时数据 -->
         <LinearLayout
@@ -153,6 +163,7 @@
 
             <!-- 速度 + 总流量 -->
             <LinearLayout
+                android:baselineAligned="false"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -170,7 +181,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="实时速度"
+                        android:text="@string/speed"
                         android:textSize="11sp"
                         android:textColor="#888" />
 
@@ -178,7 +189,7 @@
                         android:id="@+id/tvSpeed"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0 B/s"
+                        android:text="@string/initial_speed"
                         android:textSize="20sp"
                         android:textStyle="bold"
                         android:textColor="#2563EB"
@@ -198,7 +209,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="总流量"
+                        android:text="@string/total"
                         android:textSize="11sp"
                         android:textColor="#888" />
 
@@ -206,7 +217,7 @@
                         android:id="@+id/tvTotal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0 B"
+                        android:text="@string/initial_total"
                         android:textSize="20sp"
                         android:textStyle="bold"
                         android:textColor="#7C3AED"
@@ -228,7 +239,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="运行时间"
+                    android:text="@string/elapsed"
                     android:textSize="13sp"
                     android:textColor="#666" />
 
@@ -236,7 +247,7 @@
                     android:id="@+id/tvTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="00:00"
+                    android:text="@string/initial_time"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     android:textColor="#059669" />
@@ -246,12 +257,12 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="实时速度图表"
+                android:text="@string/chart"
                 android:textSize="12sp"
                 android:textColor="#888"
                 android:layout_marginBottom="8dp" />
 
-            <View
+            <com.traffickiller.SpeedChartView
                 android:id="@+id/speedChart"
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
@@ -263,16 +274,24 @@
             android:id="@+id/swFloatWindow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="显示悬浮窗 (需授权)"
+            android:text="@string/overlay"
             android:textSize="14sp"
             android:layout_marginTop="8dp"
+            android:switchPadding="12dp" />
+
+        <Switch
+            android:id="@+id/swTransparentDot"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/transparent_dot"
+            android:textSize="14sp"
             android:switchPadding="12dp" />
 
         <!-- 免责声明 -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="⚠️ 仅供网络速度测试使用，请勿用于非法用途。\n大量下载可能消耗流量套餐，请确保在 Wi-Fi 环境下使用。"
+            android:text="@string/warning"
             android:textSize="11sp"
             android:textColor="#999"
             android:lineSpacingExtra="4dp"
